@@ -1,0 +1,21 @@
+{
+  "name": "recipe-keeper",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers recipe importer with Browser Run, Workers AI, R2, D1, and Assets.",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev --remote",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260708.1",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.108.0"
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recipe Keeper</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">RK</div>
+          <div>
+            <h1>Recipe Keeper</h1>
+            <p id="recipe-count">0 recipes</p>
+          </div>
+        </div>
+
+        <form id="import-form" class="import-form">
+          <label for="url-input">Import URL</label>
+          <div class="url-row">
+            <input id="url-input" name="url" type="url" placeholder="https://..." required />
+            <button class="icon-button primary" type="submit" title="Import recipe" aria-label="Import recipe">
+              <i data-lucide="download"></i>
+            </button>
+          </div>
+          <div id="import-status" class="status" role="status"></div>
+        </form>
+
+        <div class="filters">
+          <label for="search-input">Search</label>
+          <div class="search-row">
+            <i data-lucide="search"></i>
+            <input id="search-input" type="search" placeholder="Title, ingredient, tag" />
+          </div>
+
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="">All categories</option>
+          </select>
+
+          <label for="cuisine-filter">Cuisine</label>
+          <select id="cuisine-filter">
+            <option value="">All cuisines</option>
+          </select>
+
+          <label for="time-filter">Time</label>
+          <select id="time-filter">
+            <option value="">Any time</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+            <option value="60">60 min</option>
+          </select>
+
+          <label for="tag-filter">Tag</label>
+          <select id="tag-filter">
+            <option value="">All tags</option>
+          </select>
+        </div>
+      </aside>
+
+      <section class="collection-pane">
+        <header class="pane-header">
+          <h2>Collection</h2>
+          <button id="refresh-button" class="icon-button" type="button" title="Refresh" aria-label="Refresh">
+            <i data-lucide="refresh-cw"></i>
+          </button>
+        </header>
+        <div id="recipe-list" class="recipe-list"></div>
+      </section>
+
+      <section class="detail-pane" id="detail-pane">
+        <div class="empty-state">
+          <div class="empty-art"></div>
+          <h2>No recipe selected</h2>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
